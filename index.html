@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chai &amp; Chapters - Late Night Study Cafe</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- my css comes AFTER bootstrap -->
+  <link href="my.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 1. navbar (collapses on phone) with dropdown -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-ink sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="#home">
+        <img src="images/logo.svg" alt="Chai and Chapters logo" width="34" height="34" class="me-2">
+        Chai &amp; Chapters
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#spaces">Spaces</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hours">Hours</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Account</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#loginModal">Member login</button></li>
+              <li><a class="dropdown-item" href="#reserve">Reserve a seat</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#faq">Help</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. hero: text on the left, specials card on the right -->
+  <header id="home" class="hero py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-lg-7">
+          <h1 class="fw-bold">Tea strong enough for a 2 am deadline.</h1>
+          <p class="lead mt-3 text-body-secondary">Chai &amp; Chapters is a study cafe next to Air University's Main Campus. Fast Wi-Fi, a socket at every seat and a shelf of books you can borrow.</p>
+          <a href="#reserve" class="btn btn-accent btn-lg me-2">Reserve a seat</a>
+          <a href="#menu" class="btn btn-outline-primary btn-lg">See the menu</a>
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="card menu-card">
+            <div class="card-header fw-bold">Today's specials</div>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex justify-content-between"><span>Karak chai</span><span class="price-tag">Rs 150</span></li>
+              <li class="list-group-item d-flex justify-content-between"><span>Mango cold brew</span><span class="price-tag">Rs 350</span></li>
+              <li class="list-group-item d-flex justify-content-between"><span>Chicken sandwich</span><span class="price-tag">Rs 400</span></li>
+              <li class="list-group-item d-flex justify-content-between"><span>Brownie + coffee</span><span class="price-tag">Rs 450</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5">
+
+    <!-- 3. tabs holding menu cards -->
+    <section id="menu" class="mb-5">
+      <h2 class="section-title">Menu</h2>
+      <ul class="nav nav-tabs" id="menuTabs" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" id="hot-tab" data-bs-toggle="tab" data-bs-target="#hot" type="button" role="tab" aria-controls="hot" aria-selected="true">Hot</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="cold-tab" data-bs-toggle="tab" data-bs-target="#cold" type="button" role="tab" aria-controls="cold" aria-selected="false">Cold</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" id="bites-tab" data-bs-toggle="tab" data-bs-target="#bites" type="button" role="tab" aria-controls="bites" aria-selected="false">Bites</button></li>
+      </ul>
+      <div class="tab-content pt-4">
+
+        <div class="tab-pane fade show active" id="hot" role="tabpanel" aria-labelledby="hot-tab" tabindex="0">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+            <div class="col"><div class="card menu-card h-100">
+              <img src="images/photo1.svg" class="card-img-top" alt="fresh brews">
+              <div class="card-body"><h5 class="card-title">Karak Chai</h5><p class="card-text">Slow boiled with cardamom and thick milk.</p></div>
+              <div class="card-footer bg-white d-flex justify-content-between"><span class="price-tag">Rs 150</span><span class="text-body-secondary">Vegetarian</span></div>
+            </div></div>
+            <div class="col"><div class="card menu-card h-100">
+              <img src="images/photo3.svg" class="card-img-top" alt="coffee">
+              <div class="card-body"><h5 class="card-title">Filter Coffee</h5><p class="card-text">Free refill after 10 pm in exam weeks.</p></div>
+              <div class="card-footer bg-white d-flex justify-content-between"><span class="price-tag">Rs 250</span><span class="text-body-secondary">Refillable</span></div>
+            </div></div>
+            <div class="col"><div class="card menu-card h-100">
+              <img src="images/photo6.svg" class="card-img-top" alt="hot chocolate">
+              <div class="card-body"><h5 class="card-title">Hot Chocolate</h5><p class="card-text">Dark chocolate melted into warm milk.</p></div>
+              <div class="card-footer bg-white d-flex justify-content-between"><span class="price-tag">Rs 300</span><span class="text-body-secondary">Vegetarian</span></div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="cold" role="tabpanel" aria-labelledby="cold-tab" tabindex="0">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+            <div class="col"><div class="card menu-card h-100">
+              <img src="images/photo4.svg" class="card-img-top" alt="mango cold brew">
+              <div class="card-body"><h5 class="card-title">Mango Cold Brew</h5><p class="card-text">Our best seller. Only 50 cups a day.</p></div>
+              <div class="card-footer bg-white d-flex justify-content-between"><span class="price-tag">Rs 350</span><span class="text-body-secondary">Limited</span></div>
+            </div></div>
+            <div class="col"><div class="card menu-card h-100">
+              <img src="images/photo5.svg" class="card-img-top" alt="iced tea">
+              <div class="card-body"><h5 class="card-title">Lemon Iced Tea</h5><p class="card-text">Sharp, cold and good for a long study session.</p></div>
+              <div class="card-footer bg-white d-flex justify-content-between"><span class="price-tag">Rs 220</span><span class="text-body-secondary">Vegan</span></div>
+            </div></div>
+            <div class="col"><div class="card menu-card h-100">
+              <img src="images/photo2.svg" class="card-img-top" alt="berry smoothie">
+              <div class="card-body"><h5 class="card-title">Berry Smoothie</h5><p class="card-text">Mixed berries and yogurt, blended thick.</p></div>
+              <div class="card-footer bg-white d-flex justify-content-between"><span class="price-tag">Rs 380</span><span class="text-body-secondary">Vegetarian</span></div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="bites" role="tabpanel" aria-labelledby="bites-tab" tabindex="0">
+          <ul class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center">Chicken sandwich <span class="price-tag">Rs 400</span></li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">Veggie wrap <span class="price-tag">Rs 350</span></li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">Chocolate brownie <span class="price-tag">Rs 200</span></li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">Fries with dip <span class="price-tag">Rs 250</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- spaces: horizontal cards -->
+    <section id="spaces" class="mb-5">
+      <h2 class="section-title">Spaces</h2>
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="card menu-card h-100"><div class="row g-0 h-100">
+            <div class="col-sm-5"><img src="images/photo2.svg" class="w-100 h-100" style="object-fit: cover; min-height: 160px;" alt="study nook"></div>
+            <div class="col-sm-7"><div class="card-body">
+              <h5 class="card-title">Study Nook</h5>
+              <p class="card-text">Silent zone with 20 seats. Phones on silent, please.</p>
+              <button class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-title="Open until 2 am">Hours</button>
+            </div></div>
+          </div></div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="card menu-card h-100"><div class="row g-0 h-100">
+            <div class="col-sm-5"><img src="images/photo3.svg" class="w-100 h-100" style="object-fit: cover; min-height: 160px;" alt="open mic"></div>
+            <div class="col-sm-7"><div class="card-body">
+              <h5 class="card-title">Open Mic Corner</h5>
+              <p class="card-text">Friday nights after 8 pm. Poems, songs and stand-up.</p>
+              <button class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-bs-title="Sign up at the counter">Perform</button>
+            </div></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. table: opening hours -->
+    <section id="hours" class="mb-5">
+      <h2 class="section-title">Opening Hours</h2>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead class="table-dark"><tr><th>Day</th><th>Open</th><th>Close</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Monday to Thursday</td><td>2 pm</td><td>1 am</td><td>Study crowd</td></tr>
+            <tr><td>Friday</td><td>2 pm</td><td>2 am</td><td>Open mic at 8 pm</td></tr>
+            <tr><td>Saturday and Sunday</td><td>9 am</td><td>12 am</td><td>Book swap day</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. accordion -->
+    <section id="faq" class="mb-5">
+      <h2 class="section-title">Questions</h2>
+      <div class="accordion" id="faqList">
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="true" aria-controls="q1">Can I study here for hours?</button></h3>
+          <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqList"><div class="accordion-body">Yes. Just order something every couple of hours and the seat is yours.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">Is there a student discount?</button></h3>
+          <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">Show your student card and get 10% off every order.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">How does the book swap work?</button></h3>
+          <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqList"><div class="accordion-body">Leave one book on the shelf near the door and take any other book home.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. form with validation -->
+    <section id="reserve">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+          <div class="card menu-card"><div class="card-body p-4">
+            <h2 class="h3 mb-3">Reserve a seat</h2>
+            <form id="reserveForm" class="needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="rname" class="form-label">Name</label>
+                  <input type="text" class="form-control" id="rname" required>
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="rmail" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="rmail" required>
+                  <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="rzone" class="form-label">Zone</label>
+                  <select class="form-select" id="rzone" required>
+                    <option value="" selected disabled>Choose...</option>
+                    <option>Study Nook</option>
+                    <option>Main Hall</option>
+                    <option>Open Mic Corner</option>
+                  </select>
+                  <div class="invalid-feedback">Please pick a zone.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="rguests" class="form-label">People</label>
+                  <input type="number" class="form-control" id="rguests" min="1" max="8" required>
+                  <div class="invalid-feedback">Between 1 and 8 people.</div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary">Reserve</button>
+                  <button type="reset" class="btn btn-outline-secondary">Clear</button>
+                </div>
+              </div>
+            </form>
+          </div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. footer -->
+  <footer class="bg-ink text-white py-4">
+    <div class="container">
+      <div class="row gy-3">
+        <div class="col-12 col-md-6">
+          <h5 class="mb-1">Chai &amp; Chapters</h5>
+          <p class="mb-0 text-white-50">Next to Air University, Main Campus, Islamabad</p>
+        </div>
+        <div class="col-12 col-md-6 text-md-end">
+          <a class="footer-link me-3" href="#menu">Menu</a>
+          <a class="footer-link me-3" href="#hours">Hours</a>
+          <a class="footer-link" href="#reserve">Reserve</a>
+          <p class="mt-2 mb-0 small text-white-50">Made by Umer Khan Panni (2602979) for CS-181L Lab 12</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. modal: member login -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginTitle">Member login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3"><label for="lmail" class="form-label">Email</label><input type="email" class="form-control" id="lmail"></div>
+          <div class="mb-3"><label for="lpw" class="form-label">Password</label><input type="password" class="form-control" id="lpw"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary">Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="myToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Chai &amp; Chapters</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">Your seat is reserved. See you soon!</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // switch on tooltips
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) { new bootstrap.Tooltip(el); });
+
+    // form validation + toast
+    var form = document.getElementById("reserveForm");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        e.stopPropagation();
+        form.classList.add("was-validated");
+        return;
+      }
+      bootstrap.Toast.getOrCreateInstance(document.getElementById("myToast")).show();
+      form.reset();
+      form.classList.remove("was-validated");
+    });
+    form.addEventListener("reset", function () { form.classList.remove("was-validated"); });
+  </script>
+</body>
+</html>
